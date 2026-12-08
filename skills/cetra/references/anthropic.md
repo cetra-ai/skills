@@ -4,7 +4,7 @@
 
 Trace Anthropic calls with cetra: messages, streaming, tool use, thinking blocks and cache tokens, from Python and TypeScript.
 
-cetra traces Anthropic messages — including streaming, tool use, thinking blocks, prompt cache read/write tokens, and USD cost.
+cetra traces Anthropic messages, including streaming, tool use, thinking blocks, prompt cache read/write tokens, and USD cost.
 
 ## Install
 
@@ -22,7 +22,7 @@ npm install @cetra-ai/sdk @arizeai/openinference-instrumentation-anthropic @anth
 
 ## Set up
 
-Set `CETRA_API_KEY` (and `CETRA_BASE_URL` on cetra Cloud, e.g. `https://eu1.cetra.sh`) plus `ANTHROPIC_API_KEY`, then initialize cetra once at startup:
+Set `CETRA_API_KEY` (and `CETRA_BASE_URL` when self-hosting) plus `ANTHROPIC_API_KEY`, then initialize cetra once at startup:
 
 **Python**
 
@@ -81,6 +81,6 @@ For Anthropic's hosted Claude Managed Agents, configure a **Custom** OpenTelemet
 
 ## Next
 
-- [Inspecting traces](https://cetra.sh/docs/tracing/inspecting-traces/) — explore trace trees, timelines, and transcripts.
-- [Cost & tokens](https://cetra.sh/docs/tracing/cost-and-tokens/) — how cache tokens and prices are computed.
-- [Online evaluation & issues](https://cetra.sh/docs/evaluation/online-evaluation-and-issues/) — score production traces automatically.
+- [Inspecting traces](https://cetra.sh/docs/tracing/inspecting-traces/): explore trace trees, timelines, and transcripts.
+- [Cost & tokens](https://cetra.sh/docs/tracing/cost-and-tokens/): how cache tokens and prices are computed.
+- [Online evaluation & issues](https://cetra.sh/docs/evaluation/online-evaluation-and-issues/): score production traces automatically.

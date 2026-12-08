@@ -22,7 +22,7 @@ npm install @cetra-ai/sdk @arizeai/openinference-instrumentation-langchain @lang
 
 ## Set up
 
-Set `CETRA_API_KEY` (and `CETRA_BASE_URL` on cetra Cloud, e.g. `https://eu1.cetra.sh`) plus your model provider key:
+Set `CETRA_API_KEY` (and `CETRA_BASE_URL` when self-hosting) plus your model provider key:
 
 **Python**
 
@@ -64,6 +64,6 @@ await model.invoke("What is the weather in Paris?");
 
 ## Next
 
-- [Inspecting traces](https://cetra.sh/docs/tracing/inspecting-traces/) — explore trace trees, timelines, and transcripts.
-- [Cost & tokens](https://cetra.sh/docs/tracing/cost-and-tokens/) — built-in model prices and custom overrides.
-- [Online evaluation & issues](https://cetra.sh/docs/evaluation/online-evaluation-and-issues/) — score production traces automatically.
+- [Inspecting traces](https://cetra.sh/docs/tracing/inspecting-traces/): explore trace trees, timelines, and transcripts.
+- [Cost & tokens](https://cetra.sh/docs/tracing/cost-and-tokens/): built-in model prices and custom overrides.
+- [Online evaluation & issues](https://cetra.sh/docs/evaluation/online-evaluation-and-issues/): score production traces automatically.

@@ -9,14 +9,14 @@ Diagnose missing traces, missing costs, HTTP error codes, health checks, and slo
 ### Traces are not showing up
 
 1. **Process exited before flushing:** call `cetra.flush()` (Python) or `await flush()` (TypeScript) before scripts, workers, or serverless functions exit.
-2. **Wrong URL:** SDKs default to `http://localhost:8080`. On cetra Cloud, set `CETRA_BASE_URL` to your org's region URL (e.g. `https://eu1.cetra.sh` or `https://us1.cetra.sh`).
+2. **Wrong URL:** Cloud keys (`sk-cetra-<cell>-…`) route to `https://<cell>.cetra.sh` automatically. Self-hosted keys default to `http://localhost:8080`; set `CETRA_BASE_URL` to override the target URL.
 3. **Key or flags:** confirm `CETRA_API_KEY` starts with `sk-cetra-` with `ingest` scope for the right project, `CETRA_ENABLED` isn't `false`, and `CETRA_SAMPLE_RATE=1.0`.
 4. **Hidden by default filters:** evaluation (`cetra-eval`), Playground (`cetra-playground`), Assistant (`cetra-assistant`), and experiment traces are hidden unless toggled in the **Include** menu.
 5. **Dropped by global provider filter:** with `use_global_provider=True`, non-LLM spans are dropped by default unless they carry recognized LLM/GenAI attributes or a custom `export_filter`.
 
 ### Missing cost or unexpected queries
 
-- **Costs show `—`:** built-in pricing uses exact model names (add a [custom model price](https://cetra.sh/docs/tracing/cost-and-tokens/#custom-model-prices) for fine-tunes, new snapshots, or self-hosted providers like `vllm`), and costs are computed once at ingest (never retroactively). Test resolution in **Settings → Models → Which price applies?**.
+- **Costs show a dash:** built-in pricing uses exact model names (add a [custom model price](https://cetra.sh/docs/tracing/cost-and-tokens/#custom-model-prices) for fine-tunes, new snapshots, or self-hosted providers like `vllm`), and costs are computed once at ingest (never retroactively). Test resolution in **Settings → Models → Which price applies?**.
 - **Slow queries / `422 query_too_large`:** narrow the time window first (scans daily partitions), or raise `storage.query.max_memory` (default `2GiB`). Note that `score('name')` is Filter-DSL only (`JOIN scores` in SQL), while SQL includes all environments unless filtered in `WHERE`.
 - **Locked out by broken org SSO (self-hosted):** instance admins can always sign in with a password at `/login?password=1`, or run `cetra admin org-sso disable <ORG_SLUG>` on the host (applied within 60 s).
 
